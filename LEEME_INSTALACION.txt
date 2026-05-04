@@ -1,0 +1,86 @@
+============================================================
+JARVIS VOICE - ASISTENTE DE VOZ CON IA
+============================================================
+
+INSTALACION RAPIDA (3 PASOS):
+==============================
+
+1. Instala Python 3.10 o superior
+   - Descarga de: https://www.python.org/downloads/
+   - Durante la instalacion: MARCA "Add Python to PATH"
+
+2. Ejecuta el instalador automatico:
+   - Doble clic en: INSTALAR_JARVIS.bat
+   - Sigue las instrucciones en pantalla
+   - El proceso tarda ~5-10 minutos
+
+3. Inicia JARVIS Voice:
+   - Doble clic en: START_JARVIS_VOICE.bat
+   - Espera que aparezca el icono en la bandeja
+   - Di: "jarvis" + tu comando
+
+
+EJEMPLOS DE USO:
+================
+
+"jarvis abre youtube"
+  → Abre YouTube en el navegador
+
+"jarvis abre youtube y busca aitana"
+  → Abre YouTube y busca "aitana"
+
+"jarvis busca recetas de pasta"
+  → Busca en Google
+
+"jarvis abre spotify"
+  → Abre Spotify
+
+
+SOLUCIONAR PROBLEMAS:
+======================
+
+Si JARVIS no responde:
+  1. Verifica que el icono este en la bandeja del sistema
+  2. Revisa el archivo: logs\jarvis_daemon.log
+  3. Ejecuta: VERIFICAR_INSTALACION.bat
+
+Si no detecta tu voz:
+  1. Verifica que tu microfono este configurado como predeterminado
+  2. Habla mas claro y despacio
+  3. Abre "Configuracion de sonido" de Windows
+
+Para detener JARVIS:
+  - Crea un archivo llamado: .jarvis_stop
+  - O cierra la ventana minimizada
+
+
+REQUISITOS DEL SISTEMA:
+========================
+
+- Windows 10/11
+- Python 3.10 o superior
+- Microfono funcionando
+- Conexion a internet (para TTS)
+- ~500 MB de espacio libre
+
+
+ARCHIVOS IMPORTANTES:
+=====================
+
+START_JARVIS_VOICE.bat    → Inicia JARVIS
+INSTALAR_JARVIS.bat       → Instalador automatico
+VERIFICAR_INSTALACION.bat → Verifica instalacion
+logs\jarvis_daemon.log    → Registro de actividad
+
+
+SOPORTE:
+========
+
+Para reportar problemas o sugerencias:
+https://github.com/tu-repo/jarvis-voice/issues
+
+
+============================================================
+Version: 1.0
+Fecha: 2026-04-30
+============================================================

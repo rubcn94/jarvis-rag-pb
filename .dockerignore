@@ -1,0 +1,34 @@
+# Version control
+.git/
+.gitignore
+
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.venv/
+venv/
+dist/
+
+# Docs & misc
+*.md
+*.bat
+*.ps1
+*.ico
+docs/
+archive/
+_backup_*/
+examples/
+rasa/
+
+# Test artifacts
+test.log
+*.db
+
+# Secrets
+.env
+.env.*

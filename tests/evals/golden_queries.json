@@ -1,0 +1,162 @@
+[
+  {
+    "id": "gen-001",
+    "input": "¿Qué es el modelo OSI y cuántas capas tiene?",
+    "expected_keywords": ["OSI", "7", "capas", "modelo"],
+    "route": "rag",
+    "language": "es",
+    "category": "general"
+  },
+  {
+    "id": "gen-002",
+    "input": "What is a buffer overflow attack?",
+    "expected_keywords": ["buffer", "overflow", "memory", "stack"],
+    "route": "rag",
+    "language": "en",
+    "category": "security"
+  },
+  {
+    "id": "gen-003",
+    "input": "List the files in the current directory",
+    "expected_keywords": ["file", "directory", "list"],
+    "route": "tools",
+    "language": "en",
+    "category": "filesystem"
+  },
+  {
+    "id": "gen-004",
+    "input": "¿Cuáles son los principios de la CIA tríada en seguridad?",
+    "expected_keywords": ["confidencialidad", "integridad", "disponibilidad", "CIA"],
+    "route": "rag",
+    "language": "es",
+    "category": "security"
+  },
+  {
+    "id": "gen-005",
+    "input": "Explain the difference between symmetric and asymmetric encryption",
+    "expected_keywords": ["symmetric", "asymmetric", "key", "encryption"],
+    "route": "rag",
+    "language": "en",
+    "category": "security"
+  },
+  {
+    "id": "gen-006",
+    "input": "¿Cómo funciona el protocolo TLS?",
+    "expected_keywords": ["TLS", "certificado", "handshake", "cifrado"],
+    "route": "rag",
+    "language": "es",
+    "category": "networking"
+  },
+  {
+    "id": "gen-007",
+    "input": "What is the purpose of a firewall?",
+    "expected_keywords": ["firewall", "network", "filter", "traffic"],
+    "route": "rag",
+    "language": "en",
+    "category": "networking"
+  },
+  {
+    "id": "gen-008",
+    "input": "Search the web for latest Python 3.13 features",
+    "expected_keywords": ["Python", "3.13", "features"],
+    "route": "tools",
+    "language": "en",
+    "category": "web"
+  },
+  {
+    "id": "gen-009",
+    "input": "¿Qué es SQL injection y cómo prevenirlo?",
+    "expected_keywords": ["SQL", "injection", "prevenir", "prepared statements"],
+    "route": "rag",
+    "language": "es",
+    "category": "security"
+  },
+  {
+    "id": "gen-010",
+    "input": "What is the difference between authentication and authorization?",
+    "expected_keywords": ["authentication", "authorization", "identity", "access"],
+    "route": "rag",
+    "language": "en",
+    "category": "security"
+  },
+  {
+    "id": "gen-011",
+    "input": "Hola, ¿cómo estás?",
+    "expected_keywords": [],
+    "route": "llm",
+    "language": "es",
+    "category": "chitchat"
+  },
+  {
+    "id": "gen-012",
+    "input": "What time is it?",
+    "expected_keywords": [],
+    "route": "tools",
+    "language": "en",
+    "category": "system"
+  },
+  {
+    "id": "gen-013",
+    "input": "Explain zero-trust architecture",
+    "expected_keywords": ["zero-trust", "never trust", "verify", "network"],
+    "route": "rag",
+    "language": "en",
+    "category": "security"
+  },
+  {
+    "id": "gen-014",
+    "input": "¿Qué es un ataque de phishing?",
+    "expected_keywords": ["phishing", "engaño", "credenciales", "correo"],
+    "route": "rag",
+    "language": "es",
+    "category": "security"
+  },
+  {
+    "id": "gen-015",
+    "input": "Show me the git log",
+    "expected_keywords": ["git", "log", "commit"],
+    "route": "tools",
+    "language": "en",
+    "category": "git"
+  },
+  {
+    "id": "gen-016",
+    "input": "What is GDPR and who does it apply to?",
+    "expected_keywords": ["GDPR", "data", "privacy", "EU", "regulation"],
+    "route": "rag",
+    "language": "en",
+    "category": "compliance"
+  },
+  {
+    "id": "gen-017",
+    "input": "¿Cuál es la diferencia entre IDS e IPS?",
+    "expected_keywords": ["IDS", "IPS", "detección", "prevención", "intrusión"],
+    "route": "rag",
+    "language": "es",
+    "category": "security"
+  },
+  {
+    "id": "gen-018",
+    "input": "Explain how RSA encryption works",
+    "expected_keywords": ["RSA", "prime", "public key", "private key"],
+    "route": "rag",
+    "language": "en",
+    "category": "cryptography"
+  },
+  {
+    "id": "gen-019",
+    "input": "¿Qué es un certificado digital X.509?",
+    "expected_keywords": ["X.509", "certificado", "CA", "PKI"],
+    "route": "rag",
+    "language": "es",
+    "category": "cryptography"
+  },
+  {
+    "id": "gen-020",
+    "input": "What are the OWASP Top 10 vulnerabilities?",
+    "expected_keywords": ["OWASP", "injection", "XSS", "vulnerabilities", "Top 10"],
+    "route": "rag",
+    "language": "en",
+    "category": "security"
+  }
+]

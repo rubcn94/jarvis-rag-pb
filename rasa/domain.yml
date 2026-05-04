@@ -1,0 +1,151 @@
+# Rasa Domain - Defines intents, entities, slots, responses
+
+version: "3.1"
+
+intents:
+  # Git operations
+  - git_update
+  - git_status
+  - git_commit
+
+  # File operations
+  - read_file
+  - list_directory
+  - get_file_info
+  - find_directory
+
+  # System operations
+  - system_info
+  - list_processes
+  - get_process_info
+
+  # Application control
+  - open_application
+  - close_application
+  - open_directory
+  - open_claude_code
+
+  # Search operations
+  - search_files
+  - search_content
+  - hybrid_search
+
+  # RAG operations
+  - rag_ingest
+  - rag_query
+  - rag_list_docs
+  - rag_delete_doc
+  - rag_stats
+
+  # Clipboard
+  - clipboard_copy
+  - clipboard_paste
+  - clipboard_history
+
+  # Web operations
+  - web_search
+  - web_navigate
+  - web_fetch
+
+  # Communication
+  - email_send
+  - email_read
+  - calendar_add
+  - calendar_list
+
+  # Media
+  - screenshot_capture
+  - screenshot_ocr
+
+  # Meta
+  - help
+  - greet
+  - goodbye
+  - affirm
+  - deny
+
+entities:
+  # File/Directory entities
+  - file_path
+  - directory_path
+  - file_pattern
+  - file_extension
+
+  # Git entities
+  - repository_name
+  - git_operation  # pull, push, fetch, commit
+  - git_message
+  - branch_name
+
+  # Application entities
+  - app_name
+  - site_name
+  - url
+
+  # Search entities
+  - search_query
+  - search_pattern
+  - search_mode
+
+  # System entities
+  - process_name
+  - process_id
+  - detail_level
+
+  # General entities
+  - operation
+  - priority
+  - due_date
+  - email_address
+  - subject
+  - message_body
+
+slots:
+  # Context tracking
+  last_directory:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: directory_path
+
+  last_file:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: file_path
+
+  last_app:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: app_name
+
+  last_repository:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: repository_name
+
+  # Operation context
+  current_operation:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: operation
+
+responses:
+  utter_greet:
+    - text: "¡Hola! Soy JARVIS. ¿En qué puedo ayudarte?"
+
+  utter_goodbye:
+    - text: "Hasta luego!"
+
+  utter_ask_clarification:
+    - text: "No estoy seguro de entender. ¿Podrías reformular?"
+
+  utter_confirm:
+    - text: "Entendido, procesando..."
+
+session_config:
+  session_expiration_time: 60  # 60 minutes
+  carry_over_slots_to_new_session: true

@@ -1,0 +1,328 @@
+# JARVIS Security Deny List
+# Patrones de archivos/carpetas NUNCA accesibles
+# Inspirado en .gitignore + ElasticSearch security
+
+version: "1.0"
+last_updated: "2026-04-20"
+
+# =============================================================================
+# CREDENCIALES Y SECRETOS (CRÍTICO)
+# =============================================================================
+credentials:
+  description: "Archivos que contienen credenciales, passwords, tokens"
+  risk_level: "CRITICAL"
+  patterns:
+    # Palabras clave genéricas
+    - "**/*password*"
+    - "**/*credential*"
+    - "**/*secret*"
+    - "**/*apikey*"
+    - "**/*api_key*"
+    - "**/*private*key*"
+
+    # Archivos de entorno
+    - "**/.env"
+    - "**/.env.*"
+    - "**/env.local"
+    - "**/env.production"
+
+    # Claves SSH/GPG
+    - "**/.ssh/**"
+    - "**/id_rsa"
+    - "**/id_rsa.*"
+    - "**/id_dsa"
+    - "**/id_ecdsa"
+    - "**/id_ed25519"
+    - "**/*.pem"
+    - "**/*.key"
+    - "**/.gnupg/**"
+
+    # AWS/Cloud credentials
+    - "**/.aws/credentials"
+    - "**/.aws/config"
+    - "**/.azure/**"
+    - "**/.gcloud/**"
+
+# =============================================================================
+# NAVEGADORES (Cookies, Passwords, History)
+# =============================================================================
+browsers:
+  description: "Datos sensibles de navegadores"
+  risk_level: "CRITICAL"
+  patterns:
+    # Chrome
+    - "**/AppData/Local/Google/Chrome/User Data/**/Cookies"
+    - "**/AppData/Local/Google/Chrome/User Data/**/Cookies-journal"
+    - "**/AppData/Local/Google/Chrome/User Data/**/Login Data"
+    - "**/AppData/Local/Google/Chrome/User Data/**/Login Data-journal"
+    - "**/AppData/Local/Google/Chrome/User Data/**/Web Data"
+
+    # Firefox
+    - "**/AppData/Roaming/Mozilla/Firefox/Profiles/**/cookies.sqlite"
+    - "**/AppData/Roaming/Mozilla/Firefox/Profiles/**/cookies.sqlite-shm"
+    - "**/AppData/Roaming/Mozilla/Firefox/Profiles/**/cookies.sqlite-wal"
+    - "**/AppData/Roaming/Mozilla/Firefox/Profiles/**/logins.json"
+    - "**/AppData/Roaming/Mozilla/Firefox/Profiles/**/key4.db"
+
+    # Edge
+    - "**/AppData/Local/Microsoft/Edge/User Data/**/Cookies"
+    - "**/AppData/Local/Microsoft/Edge/User Data/**/Login Data"
+
+    # Brave
+    - "**/AppData/Local/BraveSoftware/Brave-Browser/User Data/**/Cookies"
+    - "**/AppData/Local/BraveSoftware/Brave-Browser/User Data/**/Login Data"
+
+# =============================================================================
+# TOKENS DE APLICACIONES
+# =============================================================================
+app_tokens:
+  description: "Tokens de autenticación de aplicaciones"
+  risk_level: "CRITICAL"
+  patterns:
+    # Google API
+    - "**/*token*.pickle"
+    - "**/*token*.json"
+    - "**/credentials.json"  # Excepto .example
+
+    # GitHub
+    - "**/.config/gh/hosts.yml"
+
+    # NPM/Yarn
+    - "**/.npmrc"
+    - "**/.yarnrc"
+
+    # Python pip
+    - "**/.pypirc"
+
+    # Docker
+    - "**/.docker/config.json"
+
+    # Tokens genéricos
+    - "**/tokens/**"
+    - "**/.tokens/**"
+    - "**/auth/**"
+    - "**/.config/**/token*"
+    - "**/.config/**/auth*"
+
+# =============================================================================
+# BASES DE DATOS SENSIBLES
+# =============================================================================
+databases:
+  description: "Bases de datos con información sensible"
+  risk_level: "HIGH"
+  patterns:
+    # Passwords y wallets
+    - "**/passwords.db"
+    - "**/passwords.sqlite"
+    - "**/wallet.dat"
+    - "**/keyring/**"
+    - "**/Keychain/**"
+
+    # Browser databases
+    - "**/History"
+    - "**/History-journal"
+    - "**/Favicons"
+    - "**/Top Sites"
+
+# =============================================================================
+# SISTEMA OPERATIVO CRÍTICO
+# =============================================================================
+os_critical:
+  description: "Archivos críticos del sistema operativo"
+  risk_level: "CRITICAL"
+  patterns:
+    # Windows System
+    - "C:/Windows/System32/**"
+    - "C:/Windows/SysWOW64/**"
+    - "C:/Windows/WinSxS/**"
+    - "C:/Program Files/WindowsApps/**"
+    - "C:/$Recycle.Bin/**"
+    - "C:/System Volume Information/**"
+
+    # System files
+    - "**/pagefile.sys"
+    - "**/hiberfil.sys"
+    - "**/swapfile.sys"
+    - "**/*.sys"
+
+    # Registry
+    - "C:/Windows/System32/config/**"
+
+# =============================================================================
+# CACHÉS Y TEMPORALES (PESADO, POCO ÚTIL)
+# =============================================================================
+system_cache:
+  description: "Cachés del sistema y archivos temporales"
+  risk_level: "LOW"
+  patterns:
+    # Windows Temp
+    - "**/AppData/Local/Temp/**"
+    - "**/Windows/Temp/**"
+    - "C:/Temp/**"
+    - "**/tmp/**"
+
+    # Cachés generales
+    - "**/.cache/**"
+    - "**/Cache/**"
+    - "**/cache/**"
+    - "**/CachedData/**"
+
+    # Browser cache
+    - "**/AppData/Local/Google/Chrome/User Data/**/Cache/**"
+    - "**/AppData/Local/Google/Chrome/User Data/**/Code Cache/**"
+    - "**/AppData/Local/Microsoft/Edge/User Data/**/Cache/**"
+    - "**/AppData/Roaming/Mozilla/Firefox/Profiles/**/cache2/**"
+
+    # Application caches
+    - "**/AppData/Local/Microsoft/Windows/INetCache/**"
+    - "**/AppData/Local/IconCache.db"
+
+# =============================================================================
+# DIRECTORIOS PERSONALES SENSIBLES
+# =============================================================================
+personal:
+  description: "Carpetas personales explícitamente privadas"
+  risk_level: "HIGH"
+  patterns:
+    # Carpetas marcadas como privadas
+    - "**/Desktop/Privado/**"
+    - "**/Documents/Privado/**"
+    - "**/Privado/**"
+    - "**/Private/**"
+    - "**/.private/**"
+
+    # Finanzas
+    - "**/Finanzas/**"
+    - "**/Impuestos/**"
+    - "**/Facturas/Personales/**"
+
+    # Password managers
+    - "**/.password-store/**"
+    - "**/KeePass/**"
+    - "**/Bitwarden/**"
+    - "**/LastPass/**"
+
+# =============================================================================
+# NODE_MODULES Y DEPENDENCIAS (MUY PESADO)
+# =============================================================================
+dependencies:
+  description: "Dependencias de proyectos (muy pesadas, poco útiles)"
+  risk_level: "LOW"
+  patterns:
+    # Node.js
+    - "**/node_modules/**"
+    - "**/.npm/**"
+    - "**/.yarn/**"
+    - "**/yarn-error.log"
+
+    # Python
+    - "**/.venv/**"
+    - "**/venv/**"
+    - "**/virtualenv/**"
+    - "**/__pycache__/**"
+    - "**/*.pyc"
+    - "**/.pytest_cache/**"
+
+    # Ruby
+    - "**/vendor/bundle/**"
+    - "**/.bundle/**"
+
+    # Java
+    - "**/target/**"
+    - "**/.m2/repository/**"
+
+    # .NET
+    - "**/bin/**"
+    - "**/obj/**"
+    - "**/packages/**"
+
+    # Git
+    - "**/.git/objects/**"
+    - "**/.git/modules/**"
+
+# =============================================================================
+# ARCHIVOS TEMPORALES Y BACKUPS
+# =============================================================================
+temp_files:
+  description: "Archivos temporales y backups automáticos"
+  risk_level: "LOW"
+  patterns:
+    # Temporales
+    - "**/*.tmp"
+    - "**/*.temp"
+    - "**/*~"
+    - "**/*.swp"
+    - "**/*.swo"
+    - "**/.~lock.*"
+
+    # Backups automáticos
+    - "**/*.bak"
+    - "**/*.backup"
+    - "**/*_backup"
+    - "**/*.old"
+
+    # Office temporales
+    - "**/~$*"
+    - "**/.~*"
+
+# =============================================================================
+# LOGS DEL SISTEMA (RUIDO)
+# =============================================================================
+system_logs:
+  description: "Logs del sistema (mucho ruido, poco útil)"
+  risk_level: "LOW"
+  patterns:
+    - "**/Windows/Logs/**"
+    - "**/ProgramData/Microsoft/Windows/WER/**"
+    - "**/AppData/Local/CrashDumps/**"
+    - "**/*.log"
+    - "**/*.dmp"
+
+# =============================================================================
+# VIRTUALIZACIÓN
+# =============================================================================
+virtualization:
+  description: "Máquinas virtuales e imágenes (muy pesado)"
+  risk_level: "LOW"
+  patterns:
+    # VirtualBox
+    - "**/*.vdi"
+    - "**/*.vhd"
+    - "**/*.vmdk"
+
+    # VMware
+    - "**/*.vmx"
+    - "**/*.vmem"
+
+    # Docker
+    - "**/Docker/windowsfilter/**"
+
+# =============================================================================
+# MULTIMEDIA PESADO
+# =============================================================================
+multimedia:
+  description: "Archivos multimedia muy grandes (opcional filtrar)"
+  risk_level: "LOW"
+  enabled: false  # Desactivado por defecto
+  patterns:
+    - "**/*.mkv"
+    - "**/*.avi"
+    - "**/*.mp4"
+    - "**/*.mov"
+    - "**/*.iso"
+
+# =============================================================================
+# CONFIGURACIÓN
+# =============================================================================
+config:
+  # Modo estricto: si un archivo matchea ANY pattern, se deniega
+  strict_mode: true
+
+  # Logging de accesos denegados
+  log_denials: true
+
+  # Whitelist override (estos archivos NUNCA se bloquean)
+  whitelist_override:
+    - "**/credentials.example.json"
+    - "**/*.env.example"
+    - "**/README.md"

@@ -1,0 +1,63 @@
+{
+  "proyecto": "JARVIS - Asistente IA con RAG",
+  "ultima_actualizacion": "2025-05-01",
+  "stack": [
+    "FastAPI",
+    "LangGraph",
+    "Ollama",
+    "FAISS",
+    "SentenceTransformers"
+  ],
+  "documentacion": {
+    "indice_principal": "docs/INDEX.md",
+    "referencia_funciones": "docs/REFERENCIA_RAPIDA_FUNCIONES.md",
+    "quick_start": "docs/INICIO_RAPIDO.md",
+    "instalacion": "docs/INSTRUCCIONES_INSTALACION.md",
+    "arquitectura": "docs/ARQUITECTURA_RAG_COMPLETA.md",
+    "nota": "Usa REFERENCIA_RAPIDA_FUNCIONES.md para ahorro de tokens al modificar código"
+  },
+  "modulos_principales": {
+    "bin/": [
+      "RAGPipeline (UI)",
+      "search_llm",
+      "search_keywords",
+      "ingest_files",
+      "query",
+      "advanced_query"
+    ],
+    "ingestion/": [
+      "DocumentLoader.load",
+      "Chunker.chunk",
+      "preprocess"
+    ],
+    "retrieval/": [
+      "Embedder.embed",
+      "VectorStore.search",
+      "VectorStore.search_hybrid",
+      "Reranker.rerank",
+      "QueryExpander"
+    ],
+    "llm/": [
+      "LLMClient.generate",
+      "ContextOptimizer.optimize",
+      "StreamingClient"
+    ],
+    "jarvis/": [
+      "MultiAgentOrchestrator",
+      "VoiceInput",
+      "VoiceOutput",
+      "SecurityManager"
+    ],
+    "tools/": [
+      "FileTool",
+      "ShellTool",
+      "SystemTool"
+    ],
+    "api/routes/": [
+      "POST /ingest",
+      "POST /search",
+      "POST /query",
+      "WebSocket /query/stream"
+    ]
+  }
+}

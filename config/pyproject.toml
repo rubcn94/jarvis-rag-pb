@@ -1,0 +1,45 @@
+[project]
+name = "jarvis"
+version = "0.1.0"
+description = "Local AI assistant with RAG, NLU, 26+ tools, voice I/O and security"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+exclude = ["rasa/", "*.ipynb"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP"]
+ignore = [
+    "E501",   # line too long — handled by formatter
+    "F401",   # unused imports — too many in optional-dep guards
+    "E402",   # module level import not at top — intentional in some files
+    # --- to fix progressively, tracked in BACKLOG.md ---
+    "UP035",  # deprecated typing imports — fix in Phase 3 refactor
+    "E712",   # == True/False comparisons — fix in Phase 3
+    "F841",   # unused variables — cleanup in Phase 3
+    "E722",   # bare except — fix in Phase 7 security hardening
+    "E741",   # ambiguous variable names
+    "F601",   # multi-value repeated key
+    "F821",   # undefined name — needs runtime check
+    "UP028",  # yield in for loop
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests", "."]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-ra -q"
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+no_strict_optional = true

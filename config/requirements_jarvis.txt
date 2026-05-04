@@ -1,0 +1,62 @@
+# Jarvis AI Assistant - Dependencies
+
+# ============================================
+# CORE RAG (Already installed)
+# ============================================
+sentence-transformers>=2.2.0
+faiss-cpu>=1.12.0
+numpy>=1.24.0
+tiktoken>=0.5.0
+PyPDF2>=3.0.0
+rank-bm25>=0.2.2
+
+# ============================================
+# LLM Providers
+# ============================================
+requests>=2.31.0  # For Ollama
+# openai>=1.0.0  # Optional: uncomment if using OpenAI
+# anthropic>=0.7.0  # Optional: uncomment if using Anthropic
+
+# ============================================
+# VOICE INPUT (Speech-to-Text)
+# ============================================
+openai-whisper>=20231117  # Whisper STT
+sounddevice>=0.4.6  # Audio recording
+numpy>=1.24.0  # Already included above
+
+# ============================================
+# VOICE OUTPUT (Text-to-Speech)
+# ============================================
+pyttsx3>=2.90  # Offline TTS
+# elevenlabs>=0.2.0  # Optional: Online TTS (better quality)
+
+# ============================================
+# SYSTEM TOOLS
+# ============================================
+psutil>=5.9.0  # System information
+
+# ============================================
+# CLI & UI
+# ============================================
+click>=8.1.0
+rich>=13.0.0
+tqdm>=4.66.0
+
+# ============================================
+# DESKTOP APP (Optional - already installed)
+# ============================================
+# PyQt6>=6.6.0
+# gradio>=4.0.0
+
+# ============================================
+# UTILITIES
+# ============================================
+python-dotenv>=1.0.0  # Environment variables
+
+# ============================================
+# SECURITY — pinned to patched versions (BACKLOG SEC-DEP-*)
+# ============================================
+cryptography>=42.0.8  # CVE-2023-50782, CVE-2024-0727
+PyJWT>=2.10.0        # CVE-2026-32597
+setuptools>=70.0     # PYSEC-2025-49, CVE-2024-6345
+wheel>=0.44.0        # CVE-2026-24049

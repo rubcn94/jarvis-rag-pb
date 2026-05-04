@@ -1,0 +1,22 @@
+# ============================================
+# VOICE ADDON - Solo instalar si usas voz
+# ============================================
+# ADVERTENCIA: Whisper descarga ~3GB de modelos
+
+# Speech-to-Text
+openai-whisper>=20231117   # Whisper STT (~3GB)
+sounddevice>=0.4.6         # Audio recording
+
+# Text-to-Speech
+pyttsx3>=2.90              # Offline TTS
+
+# INSTALACIÓN:
+# pip install -r requirements_minimal.txt
+# pip install -r requirements_voice_addon.txt
+
+# ============================================
+# ALTERNATIVA LIGERA (sin Whisper):
+# - Usar Google Speech Recognition (online, gratis)
+# - pip install SpeechRecognition
+# - pip install pyaudio  (requiere compilar en Windows)
+# ============================================

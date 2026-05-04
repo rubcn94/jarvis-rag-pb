@@ -1,0 +1,79 @@
+# Core dependencies
+sentence-transformers>=2.3.1
+faiss-cpu>=1.12.0
+numpy>=1.24.3
+tiktoken>=0.5.2
+rank-bm25>=0.2.2  # BM25 keyword search
+
+# Phase 1 — modern RAG stack
+
+# Phase 2 — MCP (Model Context Protocol)
+mcp>=1.0.0                # MCP Python SDK — stdio/HTTP server+client
+pyyaml>=6.0.1             # YAML config parsing for mcp_servers.yaml
+
+# Phase 3 — LangGraph orchestration
+
+# Phase 4 — LLM abstraction + voice
+httpx>=0.27.0                      # Async HTTP for Ollama provider
+# kokoro>=0.9.0                    # Kokoro-82M TTS EN (optional, pip install kokoro)
+# piper-tts>=1.2.0                 # Piper TTS ES offline ONNX (optional)
+# gtts>=2.5.0                      # Google TTS online fallback (optional)
+
+# Phase 5 — FastAPI backend
+fastapi>=0.111.0                   # Async web framework
+uvicorn[standard]>=0.30.0          # ASGI server (--reload for dev)
+python-multipart>=0.0.9            # File upload support (UploadFile)
+
+# Phase 6 — Observability
+# langfuse>=2.0.0                  # Tracing UI self-hosted (optional, docker compose)
+# langfuse[langchain]>=2.0.0       # LangChain callback handler (optional)
+
+# Phase 7 — Security hardening
+# sqlcipher3>=0.5.0                # SQLite encryption at rest (optional)
+
+# Document processing
+PyPDF2>=3.0.1
+python-magic-bin>=0.4.14  # Windows-compatible
+beautifulsoup4>=4.12.0  # HTML parsing
+
+# OAuth 2.0 for Google APIs (Gmail + Drive)
+google-auth>=2.27.0
+google-auth-oauthlib>=1.2.0
+google-auth-httplib2>=0.2.0
+google-api-python-client>=2.116.0
+
+# LLM integration (optional)
+openai>=1.12.0
+anthropic>=0.18.1
+
+# Utilities
+click>=8.1.7
+tqdm>=4.66.1
+rich>=13.7.0
+python-dotenv>=1.0.0  # Environment variables
+gradio>=4.0.0  # Web interface
+PyQt6>=6.6.0  # Desktop interface
+
+# Voice I/O (optional)
+SpeechRecognition>=3.16.0  # Speech-to-text
+openai-whisper>=20250625  # Offline STT (high quality)
+sounddevice>=0.5.0  # Audio recording
+pyttsx3>=2.90  # Text-to-speech (offline)
+# Note: PyAudio requires compilation on Windows - use sounddevice instead
+
+# Wake Word Detection (optional)
+pvporcupine>=3.0.0  # Porcupine wake word engine (recommended)
+vosk>=0.3.45  # Vosk wake word fallback (100% offline)
+pyaudio>=0.2.14  # Audio I/O for wake word detection
+faster-whisper>=1.1.0  # CTranslate2 Whisper backend (4x faster)
+
+# OCR (optional)
+pytesseract>=0.3.13  # OCR wrapper
+Pillow>=12.0.0  # Image processing
+# Note: Requires Tesseract OCR binary: https://github.com/UB-Mannheim/tesseract/wiki
+
+# Optional: local LLM support
+requests>=2.31.0
+
+# NLU/ML (optional but recommended)
+# Note: Rasa includes spaCy, transformers, and TensorFlow automatically

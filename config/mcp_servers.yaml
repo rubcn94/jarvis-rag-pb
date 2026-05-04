@@ -1,0 +1,28 @@
+# JARVIS MCP Servers — declarative configuration
+# Each entry is launched as a subprocess on MCPClientManager startup.
+#
+# Fields:
+#   command:  argv list (first item is the executable)
+#   enabled:  true | false  (default: true)
+#   env:      optional extra environment variables
+
+servers:
+  file-tools:
+    command: ["python", "-m", "jarvis.mcp_servers.file_tools_server"]
+    enabled: true
+
+  system-tools:
+    command: ["python", "-m", "jarvis.mcp_servers.system_tools_server"]
+    enabled: true
+
+  git-tools:
+    command: ["python", "-m", "jarvis.mcp_servers.git_tools_server"]
+    enabled: true
+
+  rag-tools:
+    command: ["python", "-m", "jarvis.mcp_servers.rag_tools_server"]
+    enabled: true
+
+  web-tools:
+    command: ["python", "-m", "jarvis.mcp_servers.web_tools_server"]
+    enabled: true

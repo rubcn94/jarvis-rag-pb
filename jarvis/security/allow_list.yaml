@@ -1,0 +1,219 @@
+# JARVIS Security Allow List
+# Define qué carpetas se pueden indexar en RAG
+# Y qué rutas son searchables en tiempo real
+
+version: "1.0"
+last_updated: "2026-04-20"
+
+# =============================================================================
+# RUTAS INDEXABLES EN RAG (Semantic Search - Nivel 3)
+# =============================================================================
+# Solo estas carpetas se indexan con embeddings vectoriales
+# El proceso es lento pero permite búsqueda semántica
+
+indexed_paths:
+  # Proyectos principales
+  projects:
+    - path: "/path/to/your/project/Proyectos"
+      recursive: true
+      max_depth: 10
+      description: "Todos tus proyectos de código"
+      priority: "HIGH"
+
+    - path: "/path/to/your/project/Proyectos/RAG"
+      recursive: true
+      max_depth: 5
+      description: "Proyecto JARVIS/RAG"
+      priority: "CRITICAL"
+
+  # Documentos importantes
+  documents:
+    - path: "/path/to/your/project/Documents"
+      recursive: true
+      max_depth: 5
+      description: "Documentos personales"
+      priority: "MEDIUM"
+      exclude_patterns:
+        - "**/Privado/**"
+        - "**/Private/**"
+
+  # Recursos de estudio (Seguridad)
+  study_security:
+    - path: "D:/Recursos/Sec+"
+      recursive: true
+      max_depth: 8
+      description: "Material Security+"
+      priority: "HIGH"
+
+    - path: "D:/Recursos/Cysa+"
+      recursive: true
+      max_depth: 8
+      description: "Material CySA+"
+      priority: "HIGH"
+
+  # Notas y apuntes
+  notes:
+    - path: "/path/to/your/project/Obsidian"
+      recursive: true
+      max_depth: 5
+      description: "Notas en Obsidian"
+      priority: "MEDIUM"
+      file_types: [".md", ".txt"]
+
+  # Desktop (selectivo)
+  desktop:
+    - path: "/path/to/your/project/Desktop"
+      recursive: false  # Solo archivos en Desktop, no subcarpetas
+      max_depth: 1
+      description: "Archivos en escritorio"
+      priority: "LOW"
+      file_types: [".txt", ".md", ".pdf"]
+
+# =============================================================================
+# RUTAS SEARCHABLES (Metadata + Content - Niveles 1 y 2)
+# =============================================================================
+# Estas rutas son accesibles para búsqueda rápida (Everything/Ripgrep)
+# Pero NO se indexan con embeddings (más rápido, menos semántico)
+
+searchable_paths:
+  full_access:
+    - path: "/path/to/your/project/**"
+      description: "Todo tu perfil de usuario"
+      methods: ["metadata", "content"]  # Everything + Ripgrep
+
+    - path: "D:/Recursos/**"
+      description: "Todos los recursos de estudio"
+      methods: ["metadata", "content"]
+
+    - path: "C:/Proyectos/**"
+      description: "Carpeta alternativa de proyectos"
+      methods: ["metadata", "content"]
+
+  metadata_only:
+    - path: "C:/Program Files/**"
+      description: "Aplicaciones instaladas (solo buscar por nombre)"
+      methods: ["metadata"]  # Solo Everything, no ripgrep
+
+    - path: "C:/Program Files (x86)/**"
+      description: "Aplicaciones 32-bit"
+      methods: ["metadata"]
+
+# =============================================================================
+# TIPOS DE ARCHIVOS INDEXABLES
+# =============================================================================
+indexable_types:
+  # Documentos (alta prioridad)
+  documents:
+    extensions: [".txt", ".md", ".pdf", ".docx", ".doc", ".odt", ".rtf"]
+    max_size_mb: 50
+    description: "Documentos de texto"
+
+  # Código (alta prioridad)
+  code:
+    extensions:
+      - ".py"   # Python
+      - ".js"   # JavaScript
+      - ".ts"   # TypeScript
+      - ".jsx"  # React
+      - ".tsx"  # React TypeScript
+      - ".java" # Java
+      - ".c"    # C
+      - ".cpp"  # C++
+      - ".h"    # Headers
+      - ".cs"   # C#
+      - ".go"   # Go
+      - ".rs"   # Rust
+      - ".rb"   # Ruby
+      - ".php"  # PHP
+      - ".sh"   # Shell scripts
+      - ".bat"  # Batch scripts
+      - ".ps1"  # PowerShell
+    max_size_mb: 10
+    description: "Código fuente"
+
+  # Web (prioridad media)
+  web:
+    extensions: [".html", ".htm", ".css", ".scss", ".web", ".xml"]
+    max_size_mb: 5
+    description: "Archivos web"
+
+  # Data (prioridad media)
+  data:
+    extensions: [".json", ".yaml", ".yml", ".csv", ".toml", ".ini", ".cfg"]
+    max_size_mb: 20
+    description: "Archivos de datos y configuración"
+
+  # Notebooks (alta prioridad)
+  notebooks:
+    extensions: [".ipynb"]
+    max_size_mb: 30
+    description: "Jupyter notebooks"
+
+  # Slides y presentaciones
+  presentations:
+    extensions: [".pptx", ".ppt", ".odp"]
+    max_size_mb: 100
+    description: "Presentaciones"
+    enabled: false  # Desactivado por defecto
+
+  # Hojas de cálculo
+  spreadsheets:
+    extensions: [".xlsx", ".xls", ".ods"]
+    max_size_mb: 50
+    description: "Hojas de cálculo"
+    enabled: false  # Desactivado por defecto
+
+# =============================================================================
+# CONFIGURACIÓN DE INDEXACIÓN
+# =============================================================================
+indexing_config:
+  # Auto-indexación con watchdog
+  auto_index:
+    enabled: true
+    watch_paths: true  # Monitorizar cambios en indexed_paths
+    debounce_seconds: 5  # Esperar 5s después del último cambio
+    batch_size: 10  # Indexar en lotes de 10 archivos
+
+  # Programación de re-indexación completa
+  scheduled_reindex:
+    enabled: false
+    frequency: "weekly"  # daily, weekly, monthly
+    day: "sunday"
+    time: "02:00"
+
+  # Límites de seguridad
+  limits:
+    max_file_size_mb: 50  # Archivos más grandes se saltan
+    max_total_size_gb: 10  # Límite total del índice
+    max_chunks_per_file: 1000  # Máximo chunks por archivo
+    max_files_total: 100000  # Máximo archivos indexados
+
+  # Exclusiones automáticas (además de deny_list)
+  auto_exclude:
+    - "binary_files"  # .exe, .dll, .so, etc.
+    - "images"        # .jpg, .png, .gif, etc.
+    - "videos"        # .mp4, .avi, .mkv, etc.
+    - "audio"         # .mp3, .wav, .flac, etc.
+    - "archives"      # .zip, .rar, .7z, etc.
+
+# =============================================================================
+# RUTAS PERSONALIZADAS (Edita según tus necesidades)
+# =============================================================================
+custom_paths:
+  # Añade aquí rutas personalizadas que quieras indexar
+  enabled: true
+  paths: []
+    # Ejemplo:
+    # - path: "D:/MiProyectoImportante"
+    #   recursive: true
+    #   priority: "HIGH"
+
+# =============================================================================
+# METADATOS
+# =============================================================================
+metadata:
+  # Información adicional para tracking
+  owner: "cra"
+  pc_name: "PC-Ruben"
+  purpose: "Personal development and study"
+  created: "2026-04-20"
